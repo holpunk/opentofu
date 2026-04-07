@@ -1,0 +1,4 @@
+region       = "us-east-1"
+project_name = "my-tofu-app"
+vpc_cidr     = "10.0.0.0/16"
+db_password  = "changeme123" # Use a secure password here

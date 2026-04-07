@@ -1,0 +1,16 @@
+# Governance Policy Configuration
+# This file tells our scanner which rules to enforce.
+
+check:
+  - CKV_AWS_8   # Ensure rotation for customer managed CMKs is enabled
+  - CKV_AWS_20  # Ensure no IAM policies that allow full "*" administrative access
+  - CKV_AWS_144 # Ensure KMS key is used for RDS storage encryption
+  - CKV_AWS_158 # Ensure that RDS is not publicly accessible
+
+skip-check:
+  - CKV_AWS_116 # Example: Skip Lambda DLQ check (if not using it)
+
+# Enforce tagging convention
+soft-fail: false # If any of these fail, the 'Check' stage fails, preventing 'Apply'
+
+# We can also add custom checks here if using specialized policies
